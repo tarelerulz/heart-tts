@@ -1,7 +1,7 @@
 # heart-tts — fast "Read Aloud" text-to-speech for the Raspberry Pi
 
 A small Wayland **Read Aloud** window and a `heart-say` command that speak text
-aloud on-device with the native [audio.cpp](https://github.com/ShugoAI) sanoTTS
+aloud on-device with the native [audio.cpp](https://github.com/0xShug0/audio.cpp) sanoTTS
 engine and the **heart** / **heart-nano** voices. Both run many times faster than
 real time on a Pi 4 / 400, so speech starts almost immediately. The DSP is tuned
 for clarity (gain, noise gate, consonant lift, loudness leveler).
