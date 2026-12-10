@@ -58,6 +58,26 @@ The driver picks the fastest engine it can for each voice:
 
 `heart-tts-doctor` prints which engine each voice will use.
 
+### On a Raspberry Pi 400
+
+Whole-synthesis time measured on a Pi 400 (4× Cortex-A72 @ 1.8 GHz, engine
+already loaded), with the real-time factor (RTF = synthesis time ÷ length of the
+audio produced; lower is faster):
+
+| voice | short sentence | RTF | vs. real time |
+|---|---|---|---|
+| **heart** | ~111 ms | 0.012 | ~83× faster |
+| **heart-nano** (`hn-fast`) | ~22 ms | 0.008 | ~125× faster |
+
+- In the **Read Aloud** window the first word is heard about **150 ms** after you
+  click READ (heart ≈151 ms, heart-nano ≈161 ms).
+- Longer text stays far under real time: heart-nano renders a 42.6 s email in
+  about **0.16 s** (`hn-fast`; see [tts-bench](https://github.com/tarelerulz/tts-bench)),
+  and heart scales similarly, so playback starts almost immediately.
+
+Measured late Nov – early Dec 2026. audio.cpp lands speed-ups often, so treat the
+exact figures as a snapshot.
+
 ## Voices / models
 
 The **heart** (preferred, fuller sound) and **heart-nano** (smaller, faster)
