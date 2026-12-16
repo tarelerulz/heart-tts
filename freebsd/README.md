@@ -3,7 +3,7 @@
 Prebuilt packages are on the Releases page as `freebsd-v*` pre-releases:
 
 ```sh
-sudo pkg install ./heart-tts-0.1.4.pkg   # or: su -m root -c 'pkg add ./heart-tts-0.1.4.pkg'
+sudo pkg install ./heart-tts-0.1.4.pkg   # or: su -m root -c 'pkg install ./heart-tts-0.1.4.pkg'
 read-aloud
 ```
 
