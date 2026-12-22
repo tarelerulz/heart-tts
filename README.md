@@ -9,6 +9,23 @@ for clarity (gain, noise gate, consonant lift, loudness leveler).
 > Download the `.deb` and `SHA256SUMS` from the Releases page, verify with
 > `sha256sum -c SHA256SUMS`, then `sudo apt install ./heart-tts_<ver>_arm64.deb`.
 
+## Speed on FreeBSD and Windows
+
+Both were measured on the same PC (Intel Core i5-2500). All times are in milliseconds (ms); lower is better.
+
+| Heart Nano on FreeBSD 15 (engine in packages 0.1.3 and 0.1.4) | Audio made | 4 threads | 1 thread |
+|---|---:|---:|---:|
+| Short sentence | 3.3 s | **29 ms** | 34 ms |
+| Sentence | 6.9 s | **41 ms** | 49 ms |
+| Paragraph | 15.5 s | **74 ms** | 84 ms |
+| Long text | 42.6 s | **166 ms** | 196 ms |
+
+| Heart Nano on Windows 10 (SpeechVoice 1.2.0) | Time |
+|---|---:|
+| Audio made ready to play (voice, clarity filters, speed) | **139 ms** |
+
+The Windows and FreeBSD Heart Nano times are **not comparable**: they time different steps and different text. [All speed numbers](https://github.com/tarelerulz/SpeechVoice/blob/main/SPEED.md).
+
 ## What you get
 
 - **`read-aloud`** — a floating, always-on-top window. Highlight (or copy) text
