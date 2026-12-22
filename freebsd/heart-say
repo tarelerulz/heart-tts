@@ -1,0 +1,10 @@
+#!/bin/sh
+# Share the desktop reader's CPU and audio settings. Never fall back to a selection.
+text="$*"
+[ -n "$text" ] || text=$(cat)
+case "$text" in
+    *[![:space:]]*) ;;
+    *) echo "heart-say: no text" >&2; exit 2 ;;
+esac
+HEART_TEXT="$text" /usr/local/share/heart-tts/read_worker.sh >/dev/null ||
+    { echo "heart-say: speech or playback failed" >&2; exit 1; }

@@ -1,0 +1,19 @@
+name: heart-tts
+version: "0.1.5"
+origin: local/heart-tts
+comment: "Fast CPU text-to-speech read-aloud (sanoTTS heart-nano via audio.cpp)"
+maintainer: "Tarel <334372633+tarelerulz@users.noreply.github.com>"
+www: https://github.com/tarelerulz/heart-tts
+prefix: /usr/local
+desc: "Read-aloud TTS for XFCE/console: highlight text and hear it in the sanoTTS heart-nano voice (runs ~100x realtime on CPU). read-aloud is a small Tk window; heart-say speaks a string from the CLI. Audio plays via mpv on OSS with consonant emphasis, noise gating and peak limiting."
+categories: [audio, accessibility]
+deps: {
+  mpv: { origin: "multimedia/mpv", version: "0.41.0_3,1" }
+  py312-numpy: { origin: "math/py-numpy", version: "2.4.6_2,1" }
+  ffmpeg: { origin: "multimedia/ffmpeg", version: "9.0.2_2,1" }
+  espeak-ng: { origin: "audio/espeak-ng", version: "1.52.0_2" }
+  py312-tkinter: { origin: "x11-toolkits/py-tkinter", version: "3.12.16_11" }
+  xclip: { origin: "x11/xclip", version: "0.13.99" }
+}
+licenses: [GPLv3, APACHE20]
+licenselogic: and

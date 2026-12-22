@@ -1,0 +1,11 @@
+#!/bin/sh
+# read-aloud — floating "Read Aloud" window: highlight text, click READ.
+set -e
+SRC=/usr/local/share/heart-tts
+export HEART_DSP="${HEART_DSP:-/dev/dsp3}"
+export HEART_WORKER="$SRC/read_worker.sh"
+for dep in python3 mpv; do command -v "$dep" >/dev/null 2>&1 || { echo "read-aloud: missing $dep" >&2; MISS=1; }; done
+command -v xsel >/dev/null 2>&1 || command -v xclip >/dev/null 2>&1 || { echo "read-aloud: need xsel or xclip" >&2; MISS=1; }
+python3 -c 'import tkinter, numpy' 2>/dev/null || { echo "read-aloud: python tkinter or numpy missing" >&2; MISS=1; }
+[ -z "${MISS:-}" ] || exit 1
+exec python3 "$SRC/read_gui.py" "$@"

@@ -1,0 +1,10 @@
+bin/heart-say
+bin/read-aloud
+share/applications/read-aloud.desktop
+share/heart-tts/audiocpp_cli
+share/heart-tts/models/heart-nano-f32.gguf
+share/heart-tts/models/config.json
+share/heart-tts/read_gui.py
+share/heart-tts/read_worker.sh
+share/heart-tts/heart_playback.py
+share/heart-tts/split_sentences.py

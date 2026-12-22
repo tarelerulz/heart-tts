@@ -1,19 +1,23 @@
 # heart-tts on FreeBSD (amd64)
 
-Prebuilt packages are on the Releases page as `freebsd-v*` pre-releases:
+Prebuilt packages are on the Releases page as `freebsd-v*` pre-releases. For 0.1.5:
 
 ```sh
-sudo pkg install ./heart-tts-0.1.4.pkg   # or: su -m root -c 'pkg install ./heart-tts-0.1.4.pkg'
+doas pkg install mpv py312-numpy
+doas pkg add -f ./heart-tts-0.1.5.pkg   # -f also upgrades 0.1.4
 read-aloud
 ```
 
-Since 0.1.4 **Read Aloud** works sentence by sentence: the next sentence is made while the
-current one plays, so sound starts sooner on long selections.
+Sound goes to `/dev/dsp3` by default (a USB headset on the build PC). For the system's
+default device run `HEART_DSP=/dev/dsp read-aloud`.
 
-- `read_worker.sh`: what the READ button runs (installed to `/usr/local/share/heart-tts/`)
-- `split_sentences.py`: splits the selection into sentences
+New in 0.1.5: clearer Heart Nano sound (noise gate, consonant lift, presence EQ,
+compressor and limiter, played through mpv). `heart-say` now works sentence by sentence,
+like the **Read Aloud** button. The voice runs on the CPU with the same engine as 0.1.4.
 
-The voice runs on the CPU. `heart-say` still makes the whole text before playing.
+- `read_worker.sh`, `split_sentences.py`, `heart_playback.py`, `read_gui.py`: installed to `/usr/local/share/heart-tts/`
+- `heart-say`, `read-aloud`: installed to `/usr/local/bin/`
+- `build.sh`, `+MANIFEST`, `pkg-plist`, `+POST_INSTALL`: packaging files
 
-Tested on FreeBSD 15.1, i5-2500, without sound output: with 8 sentences the first audio was
-ready in about 87 ms, against 229 ms for 0.1.3. The 0.1.4 package has not been listened to yet.
+Tested on FreeBSD 15.1, i5-2500, without sound output: the audio matched the desktop reader
+it was copied from and did not clip. The 0.1.5 package itself has not been installed or listened to.
