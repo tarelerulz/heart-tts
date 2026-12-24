@@ -150,3 +150,12 @@ Whole-sentence speed-up over `cpu-neon`, medians of interleaved runs, medium sen
 Pixel 9 (standing in for the Pi 5; **not measured on a real Pi 5**). Listening so far: one blind test on
 heart-nano, medium sentence, found every tier the same as `cpu-neon`; heart and other sentences are not yet
 listened to. The tiers were written by Google's Antigravity agent and re-checked (output and speed) by Claude.
+
+## Related projects
+
+More from [tarelerulz](https://github.com/tarelerulz) (offline speech and AI on the Raspberry Pi 400):
+
+- [hn-fast](https://github.com/tarelerulz/hn-fast): fast CPU build of the sanoTTS heart-nano voice for the Pi 4/400
+- [tts-bench](https://github.com/tarelerulz/tts-bench): repeatable speed test for command-line text-to-speech engines
+- [oido-dictate-deb](https://github.com/tarelerulz/oido-dictate-deb): Debian packages for oido dictation on Raspberry Pi OS
+- [pi400-ai-notes](https://github.com/tarelerulz/pi400-ai-notes): measured results for local speech, text-to-speech and LLMs on a Pi 400
